@@ -1,0 +1,152 @@
+slip24
+Q.1] 
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:padding="20dp"
+ android:gravity="center"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <EditText
+ android:id="@+id/editText"
+ android:hint="Enter String"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/btnLower"
+ android:text="LowerCase"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/btnUpper"
+ android:text="UpperCase"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
+(B) Java Code (MainActivity.java)
+package com.example.stringapp;
+import android.os.Bundle;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ EditText editText;
+ Button btnLower, btnUpper;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ editText = findViewById(R.id.editText);
+ btnLower = findViewById(R.id.btnLower);
+ btnUpper = findViewById(R.id.btnUpper);
+ btnLower.setOnClickListener(v -> {
+ String text = editText.getText().toString();
+ Toast.makeText(this, text.toLowerCase(), Toast.LENGTH_SHORT).show();
+ });
+ btnUpper.setOnClickListener(v -> {
+ String text = editText.getText().toString();
+ Toast.makeText(this, text.toUpperCase(), Toast.LENGTH_SHORT).show();
+ });
+ }
+}
+
+
+
+
+
+Q.2] package com.example.cardb;
+import android.content.*;
+import android.database.Cursor;
+import android.database.sqlite.*;
+public class DBHelper extends SQLiteOpenHelper {
+ public static final String DB_NAME = "CarDB";
+ public static final int DB_VERSION = 1;
+ public DBHelper(Context context) {
+ super(context, DB_NAME, null, DB_VERSION);
+ }
+ @Override
+ public void onCreate(SQLiteDatabase db) {
+ db.execSQL("CREATE TABLE Car(id INTEGER PRIMARY KEY, name TEXT, type
+TEXT, color TEXT)");
+ }
+ @Override
+ public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+ db.execSQL("DROP TABLE IF EXISTS Car");
+ onCreate(db);
+ }
+ public void insertData(int id, String name, String type, String color) {
+ SQLiteDatabase db = this.getWritableDatabase();
+ ContentValues cv = new ContentValues();
+ cv.put("id", id);
+ cv.put("name", name);
+ cv.put("type", type);
+ cv.put("color", color);
+ db.insert("Car", null, cv);
+ }
+ public Cursor getData() {
+ SQLiteDatabase db = this.getReadableDatabase();
+ return db.rawQuery("SELECT * FROM Car", null);
+ }
+}
+(B) XML Layout (activity_main.xml)
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:padding="20dp"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <Button
+ android:id="@+id/btnInsert"
+ android:text="Insert 5 Cars"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/btnDisplay"
+ android:text="Show All Cars"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <TextView
+ android:id="@+id/txtResult"
+ android:text="Output"
+ android:textSize="16sp"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
+(C) MainActivity.java
+package com.example.cardb;
+import android.database.Cursor;
+import android.os.Bundle;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ DBHelper db;
+ Button btnInsert, btnDisplay;
+ TextView txtResult;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ db = new DBHelper(this);
+ btnInsert = findViewById(R.id.btnInsert);
+ btnDisplay = findViewById(R.id.btnDisplay);
+ txtResult = findViewById(R.id.txtResult);
+ btnInsert.setOnClickListener(v -> {
+ db.insertData(1, "Swift", "Hatchback", "Red");
+ db.insertData(2, "Creta", "SUV", "White");
+ db.insertData(3, "City", "Sedan", "Black");
+ db.insertData(4, "Thar", "SUV", "Green");
+ db.insertData(5, "i20", "Hatchback", "Blue");
+ txtResult.setText("5 Car Records Inserted");
+ });
+ btnDisplay.setOnClickListener(v -> {
+ Cursor c = db.getData();
+ StringBuilder data = new StringBuilder();
+ while (c.moveToNext()) {
+ data.append("ID: ").append(c.getInt(0)).append("\n");
+ data.append("Name: ").append(c.getString(1)).append("\n");
+ data.append("Type: ").append(c.getString(2)).append("\n");
+ data.append("Color: ").append(c.getString(3)).append("\n\n");
+ }
+ txtResult.setText(data.toString());
+ });
+ }
+}

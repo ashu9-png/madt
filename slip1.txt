@@ -1,0 +1,174 @@
+slip1
+
+Q.1)
+Step 1: Create New Project
+Open Android Studio
+Click New Project → Empty Activity
+Name: SplashApp
+Step 2: Create Splash Activity
+Create a new Activity:
+Right click → New → Activity → Empty Activity
+Name: SplashActivity
+Step 3: SplashActivity.java (Java Code)
+package com.example.splashapp;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.Handler;
+import androidx.appcompat.app.AppCompatActivity;
+public class SplashActivity extends AppCompatActivity {
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_splash);
+ new Handler().postDelayed(new Runnable() {
+ @Override
+ public void run() {
+ Intent i = new Intent(SplashActivity.this, MainActivity.class);
+ startActivity(i);
+ finish();
+ }
+ }, 3000);
+ }
+}
+ Step 4: activity_splash.xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent"
+ android:gravity="center"
+ android:orientation="vertical"
+ android:background="#FFFFFF">
+ <ImageView
+ android:layout_width="150dp"
+ android:layout_height="150dp"
+ android:src="@mipmap/ic_launcher" />
+ <TextView
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"
+ android:text="My Splash Screen"
+ android:textSize="20sp"
+ android:paddingTop="20dp"/>
+</LinearLayout>
+Step 5: MainActivity.java
+package com.example.splashapp;
+import android.os.Bundle;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ }
+}
+
+Q.2) 
+Step 1: Create Database Helper Class
+DatabaseHelper.java
+package com.example.studentapp;
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+public class DatabaseHelper extends SQLiteOpenHelper {
+ public static final String DB_NAME = "StudentDB";
+ public static final String TABLE_NAME = "Student";
+ public DatabaseHelper(Context context) {
+ super(context, DB_NAME, null, 1);
+ }
+ @Override
+ public void onCreate(SQLiteDatabase db) {
+ db.execSQL("CREATE TABLE " + TABLE_NAME +
+ "(roll_no INTEGER PRIMARY KEY, name TEXT, address TEXT, percentage
+REAL)");
+ }
+ @Override
+ public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+ db.execSQL("DROP TABLE IF EXISTS " + TABLE_NAME);
+ onCreate(db);
+ }
+ public boolean insertStudent(int roll, String name, String address, float
+percentage) {
+ SQLiteDatabase db = this.getWritableDatabase();
+ ContentValues values = new ContentValues();
+ values.put("roll_no", roll);
+ values.put("name", name);
+ values.put("address", address);
+ values.put("percentage", percentage);
+ long result = db.insert(TABLE_NAME, null, values);
+ return result != -1;
+ }
+ public Cursor getAllStudents() {
+ SQLiteDatabase db = this.getReadableDatabase();
+ return db.rawQuery("SELECT * FROM " + TABLE_NAME, null);
+ }
+}
+ Step 2: MainActivity.java
+package com.example.studentapp;
+import android.database.Cursor;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ DatabaseHelper db;
+ Button insertBtn, showBtn;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ db = new DatabaseHelper(this);
+ insertBtn = findViewById(R.id.insertBtn);
+ showBtn = findViewById(R.id.showBtn);
+ insertBtn.setOnClickListener(new View.OnClickListener() {
+ @Override
+ public void onClick(View v) {
+ db.insertStudent(1, "Amit", "Pune", 85.5f);
+ db.insertStudent(2, "Ravi", "Mumbai", 78.2f);
+ db.insertStudent(3, "Sneha", "Nashik", 91.0f);
+ db.insertStudent(4, "Pooja", "Nagpur", 88.3f);
+ db.insertStudent(5, "Vikas", "Solapur", 76.4f);
+ Toast.makeText(MainActivity.this, "5 Students Inserted",
+Toast.LENGTH_SHORT).show();
+ }
+ });
+ showBtn.setOnClickListener(new View.OnClickListener() {
+ @Override
+ public void onClick(View v) {
+ Cursor cursor = db.getAllStudents();
+ StringBuilder buffer = new StringBuilder();
+ while (cursor.moveToNext()) {
+ buffer.append("Roll No:
+").append(cursor.getInt(0)).append("\n");
+ buffer.append("Name:
+").append(cursor.getString(1)).append("\n");
+ buffer.append("Address:
+").append(cursor.getString(2)).append("\n");
+ buffer.append("Percentage:
+").append(cursor.getFloat(3)).append("\n\n");
+ }
+ Toast.makeText(MainActivity.this, buffer.toString(),
+Toast.LENGTH_LONG).show();
+ }
+ });
+ }
+}
+Step 3: activity_main.xml
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent"
+ android:orientation="vertical"
+ android:padding="20dp">
+ <Button
+ android:id="@+id/insertBtn"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"
+ android:text="Insert 5 Students"/>
+ <Button
+ android:id="@+id/showBtn"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"
+ android:text="Show Students"
+ android:layout_marginTop="20dp"/>
+</LinearLayout>

@@ -1,0 +1,146 @@
+slip10
+
+Q.1] 
+1. XML Layout (activity_main.xml)
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:padding="20dp"
+ android:gravity="center"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <EditText
+ android:id="@+id/getnum"
+ android:hint="Enter Number"
+ android:inputType="number"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/checkBtn"
+ android:text="Check"
+ android:layout_marginTop="15dp"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
+2. Java Code (MainActivity.java)
+package com.example.armstrongapp;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ EditText getnum;
+ Button checkBtn;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ getnum = findViewById(R.id.getnum);
+ checkBtn = findViewById(R.id.checkBtn);
+ checkBtn.setOnClickListener(new View.OnClickListener() {
+ @Override
+ public void onClick(View v) {
+ String input = getnum.getText().toString();
+ if (input.isEmpty()) {
+ Toast.makeText(MainActivity.this, "Enter a number",
+Toast.LENGTH_SHORT).show();
+ return;
+ }
+ int num = Integer.parseInt(input);
+ int original = num;
+ int sum = 0;
+ int digits = input.length();
+ while (num != 0) {
+ int digit = num % 10;
+ sum += Math.pow(digit, digits);
+ num = num / 10;
+ }
+ if (sum == original) {
+ Toast.makeText(MainActivity.this, "Armstrong Number",
+Toast.LENGTH_SHORT).show();
+ } else {
+ Toast.makeText(MainActivity.this, "Not an Armstrong Number",
+Toast.LENGTH_SHORT).show();
+ }
+ }
+ });
+ }
+}
+
+
+Q.2] 
+1. XML Layout (activity_main.xml)
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:padding="20dp"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <EditText
+ android:id="@+id/inputItem"
+ android:hint="Enter Item"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/addBtn"
+ android:text="Add to Spinner"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"
+ android:layout_marginTop="10dp"/>
+ <Button
+ android:id="@+id/removeBtn"
+ android:text="Remove from Spinner"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"
+ android:layout_marginTop="10dp"/>
+ <Spinner
+ android:id="@+id/spinner"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"
+ android:layout_marginTop="20dp"/>
+</LinearLayout>
+2. Java Code (MainActivity.java)
+package com.example.spinnerapp;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+import java.util.ArrayList;
+public class MainActivity extends AppCompatActivity {
+ EditText inputItem;
+ Button addBtn, removeBtn;
+ Spinner spinner;
+ ArrayList<String> list;
+ ArrayAdapter<String> adapter;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ inputItem = findViewById(R.id.inputItem);
+ addBtn = findViewById(R.id.addBtn);
+ removeBtn = findViewById(R.id.removeBtn);
+ spinner = findViewById(R.id.spinner);
+ list = new ArrayList<>();
+ list.add("Apple"); // default item
+ adapter = new ArrayAdapter<>(this,
+ android.R.layout.simple_spinner_item, list);
+
+adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+ spinner.setAdapter(adapter);
+ addBtn.setOnClickListener(v -> {
+ String item = inputItem.getText().toString();
+ if (!item.isEmpty()) {
+ list.add(item);
+ adapter.notifyDataSetChanged();
+ inputItem.setText("");
+ Toast.makeText(this, "Item Added", Toast.LENGTH_SHORT).show();
+ }
+ });
+ removeBtn.setOnClickListener(v -> {
+ String selected = spinner.getSelectedItem().toString();
+ list.remove(selected);
+ adapter.notifyDataSetChanged();
+ Toast.makeText(this, "Item Removed", Toast.LENGTH_SHORT).show();
+ });
+ }
+}

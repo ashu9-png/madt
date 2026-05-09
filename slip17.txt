@@ -1,0 +1,148 @@
+slip17
+Q1] 
+(A) XML Layout (activity_main.xml)
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:gravity="center"
+ android:orientation="vertical"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <TextView
+ android:text="Activity Life Cycle Demo"
+ android:textSize="20sp"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
+(B) Java Code (MainActivity.java)
+package com.example.lifecycleapp;
+import android.os.Bundle;
+import android.util.Log;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ String TAG = "LIFECYCLE";
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ Toast.makeText(this, "onCreate()", Toast.LENGTH_SHORT).show();
+ Log.d(TAG, "onCreate()");
+ }
+ @Override
+ protected void onStart() {
+ super.onStart();
+ Toast.makeText(this, "onStart()", Toast.LENGTH_SHORT).show();
+ Log.d(TAG, "onStart()");
+ }
+ @Override
+ protected void onResume() {
+ super.onResume();
+ Toast.makeText(this, "onResume()", Toast.LENGTH_SHORT).show();
+ Log.d(TAG, "onResume()");
+ }
+ @Override
+ protected void onPause() {
+ super.onPause();
+ Toast.makeText(this, "onPause()", Toast.LENGTH_SHORT).show();
+ Log.d(TAG, "onPause()");
+ }
+ @Override
+ protected void onStop() {
+ super.onStop();
+ Toast.makeText(this, "onStop()", Toast.LENGTH_SHORT).show();
+ Log.d(TAG, "onStop()");
+ }
+ @Override
+ protected void onRestart() {
+ super.onRestart();
+ Toast.makeText(this, "onRestart()", Toast.LENGTH_SHORT).show();
+ Log.d(TAG, "onRestart()");
+ }
+ @Override
+ protected void onDestroy() {
+ super.onDestroy();
+ Toast.makeText(this, "onDestroy()", Toast.LENGTH_SHORT).show();
+ Log.d(TAG, "onDestroy()");
+ }
+}
+Q2] 
+Install Apache Cordova
+Add Contacts Plugin:
+cordova plugin add cordova-plugin-contacts
+3. HTML + JavaScript Code (index.html)
+<!DOCTYPE html>
+<html>
+<head>
+ <title>Contact App</title>
+</head>
+<body>
+<h2>PhoneGap Contact Application</h2>
+<button onclick="createContact()">Create Contact</button>
+<button onclick="searchContact()">Search Contact</button>
+<button onclick="deleteContact()">Delete Contact</button>
+<button onclick="cloneContact()">Clone Contact</button>
+<p id="output"></p>
+<script>
+function createContact() {
+ var contact = navigator.contacts.create();
+ contact.displayName = "John Doe";
+ var phoneNumbers = [];
+ phoneNumbers[0] = new ContactField('mobile', '9999999999', true);
+ contact.phoneNumbers = phoneNumbers;
+ contact.save(
+ function() { document.getElementById("output").innerHTML = "Contact
+Created"; },
+ function(err) { document.getElementById("output").innerHTML = "Error: "
++ err.code; }
+ );
+}
+function searchContact() {
+ var options = new ContactFindOptions();
+ options.filter = "John";
+ options.multiple = true;
+ var fields = ["displayName", "phoneNumbers"];
+ navigator.contacts.find(fields, function(contacts) {
+ var result = "";
+ for (var i = 0; i < contacts.length; i++) {
+ result += contacts[i].displayName + "<br>";
+ }
+ document.getElementById("output").innerHTML = result;
+ }, function(err) {
+ document.getElementById("output").innerHTML = "Search Error";
+ }, options);
+}
+function deleteContact() {
+ var options = new ContactFindOptions();
+ options.filter = "John";
+ options.multiple = false;
+ navigator.contacts.find(["displayName"], function(contacts) {
+ if (contacts.length > 0) {
+ contacts[0].remove(function() {
+ document.getElementById("output").innerHTML = "Contact Deleted";
+ });
+ }
+ }, function(err) {
+ document.getElementById("output").innerHTML = "Delete Error";
+ }, options);
+}
+function cloneContact() {
+ var options = new ContactFindOptions();
+ options.filter = "John";
+ options.multiple = false;
+ navigator.contacts.find(["displayName", "phoneNumbers"], function(contacts)
+{
+ if (contacts.length > 0) {
+ var newContact = contacts[0].clone();
+ newContact.displayName = "John Clone";
+ newContact.save(function() {
+ document.getElementById("output").innerHTML = "Contact Cloned";
+ });
+ }
+ }, function(err) {
+ document.getElementById("output").innerHTML = "Clone Error";
+ }, options);
+}
+</script>
+</body>
+</html>

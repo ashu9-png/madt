@@ -1,0 +1,189 @@
+slip11
+
+Q.1]
+1. XML Layout (activity_main.xml)
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:padding="20dp"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <EditText
+ android:id="@+id/num1"
+ android:hint="Enter First Number"
+ android:inputType="numberDecimal"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <EditText
+ android:id="@+id/num2"
+ android:hint="Enter Second Number"
+ android:inputType="numberDecimal"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/powerBtn"
+ android:text="Power"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"
+ android:layout_marginTop="10dp"/>
+ <Button
+ android:id="@+id/avgBtn"
+ android:text="Average"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"
+ android:layout_marginTop="10dp"/>
+</LinearLayout>
+2. Java Code (MainActivity.java)
+package com.example.poweravgapp;
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ EditText num1, num2;
+ Button powerBtn, avgBtn;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ num1 = findViewById(R.id.num1);
+ num2 = findViewById(R.id.num2);
+ powerBtn = findViewById(R.id.powerBtn);
+ avgBtn = findViewById(R.id.avgBtn);
+ powerBtn.setOnClickListener(v -> calculate("power"));
+ avgBtn.setOnClickListener(v -> calculate("avg"));
+ }
+ private void calculate(String type) {
+ double a = Double.parseDouble(num1.getText().toString());
+ double b = Double.parseDouble(num2.getText().toString());
+ double result;
+ if (type.equals("power")) {
+ result = Math.pow(a, b);
+ } else {
+ result = (a + b) / 2;
+ }
+ Intent intent = new Intent(MainActivity.this, ResultActivity.class);
+ intent.putExtra("result", result);
+ startActivity(intent);
+ }
+}
+3. Second Activity (ResultActivity.java)
+package com.example.poweravgapp;
+import android.os.Bundle;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+public class ResultActivity extends AppCompatActivity {
+ TextView resultView;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_result);
+ resultView = findViewById(R.id.resultView);
+ double result = getIntent().getDoubleExtra("result", 0);
+ resultView.setText("Result: " + result);
+ }
+}
+4. XML for Second Activity (activity_result.xml)
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:gravity="center"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <TextView
+ android:id="@+id/resultView"
+ android:textSize="22sp"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
+5. AndroidManifest.xml (Add Activity)
+<activity android:name=".ResultActivity"/>
+
+
+
+Q.2] 
+1. XML Layout (activity_main.xml)
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:padding="20dp"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <EditText
+ android:id="@+id/inputText"
+ android:hint="Enter String"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <RadioGroup
+ android:id="@+id/radioGroup"
+ android:layout_marginTop="15dp"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content">
+ <RadioButton
+ android:id="@+id/upper"
+ android:text="Uppercase"/>
+ <RadioButton
+ android:id="@+id/lower"
+ android:text="Lowercase"/>
+ <RadioButton
+ android:id="@+id/right"
+ android:text="Right 5 Characters"/>
+ <RadioButton
+ android:id="@+id/left"
+ android:text="Left 5 Characters"/>
+ </RadioGroup>
+ <Button
+ android:id="@+id/clickBtn"
+ android:text="Click"
+ android:layout_marginTop="15dp"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+ <EditText
+ android:id="@+id/output"
+ android:hint="Output"
+ android:layout_marginTop="20dp"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
+2. Java Code (MainActivity.java)
+package com.example.stringapp;
+import android.os.Bundle;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ EditText inputText, output;
+ RadioGroup radioGroup;
+ Button clickBtn;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ inputText = findViewById(R.id.inputText);
+ output = findViewById(R.id.output);
+ radioGroup = findViewById(R.id.radioGroup);
+ clickBtn = findViewById(R.id.clickBtn);
+ clickBtn.setOnClickListener(v -> {
+ String text = inputText.getText().toString();
+ int selectedId = radioGroup.getCheckedRadioButtonId();
+ if (text.isEmpty() || selectedId == -1) {
+ Toast.makeText(this, "Enter text and select option",
+Toast.LENGTH_SHORT).show();
+ return;
+ }
+ String result = "";
+ if (selectedId == R.id.upper) {
+ result = text.toUpperCase();
+ }
+ else if (selectedId == R.id.lower) {
+ result = text.toLowerCase();
+ }
+ else if (selectedId == R.id.right) {
+ result = text.length() >= 5 ? text.substring(text.length() -
+5) : text;
+ }
+ else if (selectedId == R.id.left) {
+ result = text.length() >= 5 ? text.substring(0, 5) : text;
+ }
+ output.setText(result);
+ });
+ }
+}

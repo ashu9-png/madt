@@ -1,0 +1,149 @@
+slip3
+Q.1) 
+
+Step 1: activity_main.xml
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent"
+ android:orientation="vertical"
+ android:padding="20dp">
+ <EditText
+ android:id="@+id/inputNumber"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"
+ android:hint="Enter a number"
+ android:inputType="number"/>
+ <Button
+ android:id="@+id/checkButton"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"
+ android:text="Check Armstrong"
+ android:layout_marginTop="20dp"/>
+ <TextView
+ android:id="@+id/resultLabel"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"
+ android:text="Result will be shown here"
+ android:textSize="18sp"
+ android:layout_marginTop="20dp"/>
+</LinearLayout>
+Step 2: MainActivity.java
+package com.example.armstrongapp;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ EditText inputNumber;
+ Button checkButton;
+ TextView resultLabel;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ inputNumber = findViewById(R.id.inputNumber);
+ checkButton = findViewById(R.id.checkButton);
+ resultLabel = findViewById(R.id.resultLabel);
+ checkButton.setOnClickListener(new View.OnClickListener() {
+ @Override
+ public void onClick(View v) {
+ String value = inputNumber.getText().toString();
+ if (value.isEmpty()) {
+ resultLabel.setText("Please enter a number");
+ return;
+ }
+ int num = Integer.parseInt(value);
+ int temp = num;
+ int sum = 0;
+ while (temp != 0) {
+ int digit = temp % 10;
+ sum += digit * digit * digit;
+ temp = temp / 10;
+ }
+ if (sum == num) {
+ resultLabel.setText(num + " is an Armstrong Number");
+ } else {
+ resultLabel.setText(num + " is NOT an Armstrong Number");
+ }
+ }
+ });
+ }
+}
+Q.2)
+
+Step 1: activity_main.xml
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent"
+ android:orientation="vertical"
+ android:padding="20dp">
+ <EditText
+ android:id="@+id/phoneInput"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"
+ android:hint="Enter Phone Number (e.g. 0401234567)"
+ android:inputType="phone"/>
+ <Button
+ android:id="@+id/validateBtn"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"
+ android:text="Validate Number"
+ android:layout_marginTop="20dp"/>
+ <TextView
+ android:id="@+id/resultText"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"
+ android:text="Result will appear here"
+ android:textSize="18sp"
+ android:layout_marginTop="20dp"/>
+</LinearLayout>
+Step 2: MainActivity.java
+package com.example.phonevalidation;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ EditText phoneInput;
+ Button validateBtn;
+ TextView resultText;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ phoneInput = findViewById(R.id.phoneInput);
+ validateBtn = findViewById(R.id.validateBtn);
+ resultText = findViewById(R.id.resultText);
+ validateBtn.setOnClickListener(new View.OnClickListener() {
+ @Override
+ public void onClick(View v) {
+ String phone = phoneInput.getText().toString().trim();
+ String[] validCodes = {"040", "041", "050", "0400", "044"};
+ boolean validCode = false;
+ String matchedCode = "";
+ for (String code : validCodes) {
+ if (phone.startsWith(code)) {
+ validCode = true;
+ matchedCode = code;
+ break;
+ }
+ }
+ if (!validCode) {
+ resultText.setText("Invalid Area Code");
+ return;
+ }
+ String numberPart = phone.substring(matchedCode.length());
+ if (numberPart.length() >= 6 && numberPart.length() <= 8) {
+ resultText.setText("Valid Phone Number");
+ } else {
+ resultText.setText("Invalid Number: Must have 6 to 8 digits
+after area code");
+ }
+ }
+ });
+ }
+}

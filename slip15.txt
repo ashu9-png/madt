@@ -1,0 +1,219 @@
+slip15
+Q1]
+1. XML Layout (activity_main.xml)
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:padding="20dp"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <EditText
+ android:id="@+id/num1"
+ android:hint="Enter First Number"
+ android:inputType="numberDecimal"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <EditText
+ android:id="@+id/num2"
+ android:hint="Enter Second Number"
+ android:inputType="numberDecimal"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <LinearLayout
+ android:orientation="horizontal"
+ android:layout_marginTop="15dp"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content">
+ <Button
+ android:id="@+id/addBtn"
+ android:text="ADD"
+ android:layout_weight="1"
+ android:layout_width="0dp"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/subBtn"
+ android:text="SUB"
+ android:layout_weight="1"
+ android:layout_width="0dp"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/mulBtn"
+ android:text="MULT"
+ android:layout_weight="1"
+ android:layout_width="0dp"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/divBtn"
+ android:text="DIV"
+ android:layout_weight="1"
+ android:layout_width="0dp"
+ android:layout_height="wrap_content"/>
+ </LinearLayout>
+</LinearLayout>
+2. Java Code (MainActivity.java)
+package com.example.toastcalculator;
+import android.os.Bundle;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ EditText num1, num2;
+ Button addBtn, subBtn, mulBtn, divBtn;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ num1 = findViewById(R.id.num1);
+ num2 = findViewById(R.id.num2);
+ addBtn = findViewById(R.id.addBtn);
+ subBtn = findViewById(R.id.subBtn);
+ mulBtn = findViewById(R.id.mulBtn);
+ divBtn = findViewById(R.id.divBtn);
+ addBtn.setOnClickListener(v -> calculate('+'));
+ subBtn.setOnClickListener(v -> calculate('-'));
+ mulBtn.setOnClickListener(v -> calculate('*'));
+ divBtn.setOnClickListener(v -> calculate('/'));
+ }
+ private void calculate(char op) {
+ String n1 = num1.getText().toString();
+ String n2 = num2.getText().toString();
+ if (n1.isEmpty() || n2.isEmpty()) {
+ Toast.makeText(this, "Enter both numbers",
+Toast.LENGTH_SHORT).show();
+ return;
+ }
+ double a = Double.parseDouble(n1);
+ double b = Double.parseDouble(n2);
+ double result = 0;
+ switch (op) {
+ case '+':
+ result = a + b;
+ break;
+ case '-':
+ result = a - b;
+ break;
+ case '*':
+ result = a * b;
+ break;
+ case '/':
+ if (b == 0) {
+ Toast.makeText(this, "Cannot divide by zero",
+Toast.LENGTH_SHORT).show();
+ return;
+ }
+ result = a / b;
+ break;
+ }
+ Toast.makeText(this, "Result: " + result, Toast.LENGTH_SHORT).show();
+ }
+}
+Q2] 
+1. XML Layout (activity_main.xml)
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:padding="20dp"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <TextView
+ android:text="Simple Bank Application"
+ android:textSize="22sp"
+ android:textStyle="bold"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+ <EditText
+ android:id="@+id/accNo"
+ android:hint="Account Number"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <RadioGroup
+ android:id="@+id/radioGroup"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content">
+ <RadioButton
+ android:id="@+id/checking"
+ android:text="Checking"/>
+ <RadioButton
+ android:id="@+id/savings"
+ android:text="Savings"/>
+ </RadioGroup>
+ <EditText
+ android:id="@+id/amount"
+ android:hint="Enter Amount"
+ android:inputType="number"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/createBtn"
+ android:text="Create"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/depositBtn"
+ android:text="Deposit"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/withdrawBtn"
+ android:text="Withdraw"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/balanceBtn"
+ android:text="Check Balance"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <TextView
+ android:id="@+id/result"
+ android:text="Balance: 0"
+ android:textSize="18sp"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
+2. Java Code (MainActivity.java)
+package com.example.bankapp;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ EditText accNo, amount;
+ Button createBtn, depositBtn, withdrawBtn, balanceBtn;
+ TextView result;
+ RadioGroup radioGroup;
+ int balance = 0;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ accNo = findViewById(R.id.accNo);
+ amount = findViewById(R.id.amount);
+ createBtn = findViewById(R.id.createBtn);
+ depositBtn = findViewById(R.id.depositBtn);
+ withdrawBtn = findViewById(R.id.withdrawBtn);
+ balanceBtn = findViewById(R.id.balanceBtn);
+ result = findViewById(R.id.result);
+ radioGroup = findViewById(R.id.radioGroup);
+ createBtn.setOnClickListener(v -> {
+ balance = 0;
+ result.setText("Account Created\nBalance: " + balance);
+ });
+ depositBtn.setOnClickListener(v -> {
+ int amt = Integer.parseInt(amount.getText().toString());
+ balance += amt;
+ result.setText("Deposited: " + amt + "\nBalance: " + balance);
+ });
+ withdrawBtn.setOnClickListener(v -> {
+ int amt = Integer.parseInt(amount.getText().toString());
+ if (amt <= balance) {
+ balance -= amt;
+ result.setText("Withdrawn: " + amt + "\nBalance: " + balance);
+ } else {
+ result.setText("Insufficient Balance");
+ }
+ });
+ balanceBtn.setOnClickListener(v -> {
+ result.setText("Current Balance: " + balance);
+ });
+ }
+}

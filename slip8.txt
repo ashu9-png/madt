@@ -1,0 +1,147 @@
+slip8
+
+Q.1]
+1. Java Code (MainActivity.java)
+package com.example.lifecycleapp;
+import android.os.Bundle;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ private void showMessage(String msg) {
+ Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+ }
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ showMessage("onCreate() called");
+ }
+ @Override
+ protected void onStart() {
+ super.onStart();
+ showMessage("onStart() called");
+ }
+ @Override
+ protected void onResume() {
+ super.onResume();
+ showMessage("onResume() called");
+ }
+ @Override
+ protected void onPause() {
+ super.onPause();
+ showMessage("onPause() called");
+ }
+ @Override
+ protected void onStop() {
+ super.onStop();
+ showMessage("onStop() called");
+ }
+ @Override
+ protected void onRestart() {
+ super.onRestart();
+ showMessage("onRestart() called");
+ }
+ @Override
+ protected void onDestroy() {
+ super.onDestroy();
+ showMessage("onDestroy() called");
+ }
+}
+2. XML Layout (activity_main.xml)
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:gravity="center"
+ android:orientation="vertical"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <TextView
+ android:text="Activity Life Cycle Demo"
+ android:textSize="20sp"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
+
+
+Q.2]
+1. Database Helper Class (DBHelper.java)
+package com.example.customerapp;
+import android.content.*;
+import android.database.Cursor;
+import android.database.sqlite.*;
+public class DBHelper extends SQLiteOpenHelper {
+ public static final String DB_NAME = "CustomerDB";
+ public static final String TABLE_NAME = "Customer";
+ public DBHelper(Context context) {
+ super(context, DB_NAME, null, 1);
+ }
+ @Override
+ public void onCreate(SQLiteDatabase db) {
+ db.execSQL("CREATE TABLE Customer(id INTEGER PRIMARY KEY, name TEXT,
+address TEXT, ph_no TEXT)");
+ }
+ @Override
+ public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+ db.execSQL("DROP TABLE IF EXISTS Customer");
+ onCreate(db);
+ }
+ public boolean insertCustomer(int id, String name, String address, String
+phone) {
+ SQLiteDatabase db = this.getWritableDatabase();
+ ContentValues cv = new ContentValues();
+ cv.put("id", id);
+ cv.put("name", name);
+ cv.put("address", address);
+ cv.put("ph_no", phone);
+ long result = db.insert(TABLE_NAME, null, cv);
+ return result != -1;
+ }
+ public Cursor getAllCustomers() {
+ SQLiteDatabase db = this.getReadableDatabase();
+ return db.rawQuery("SELECT * FROM Customer", null);
+ }
+}
+2. Main Activity (Insert + Display Data).java
+package com.example.customerapp;
+import android.database.Cursor;
+import android.os.Bundle;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ DBHelper db;
+ TextView result;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ db = new DBHelper(this);
+ result = findViewById(R.id.result);
+ db.insertCustomer(1, "Raj", "Pune", "9876543210");
+ db.insertCustomer(2, "Neha", "Mumbai", "9123456780");
+ db.insertCustomer(3, "Amit", "Nashik", "9988776655");
+ db.insertCustomer(4, "Pooja", "Nagpur", "9090909090");
+ db.insertCustomer(5, "Ravi", "Solapur", "8888888888");
+ Cursor cursor = db.getAllCustomers();
+ StringBuilder data = new StringBuilder();
+ while (cursor.moveToNext()) {
+ data.append("ID: ").append(cursor.getInt(0)).append("\n");
+ data.append("Name: ").append(cursor.getString(1)).append("\n");
+ data.append("Address: ").append(cursor.getString(2)).append("\n");
+ data.append("Phone: ").append(cursor.getString(3)).append("\n\n");
+ }
+ result.setText(data.toString());
+ }
+}
+3. XML Layout (activity_main.xml)
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:padding="20dp"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <TextView
+ android:id="@+id/result"
+ android:text="Customer Data"
+ android:textSize="16sp"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+</LinearLayout>

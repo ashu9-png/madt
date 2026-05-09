@@ -1,0 +1,146 @@
+slip18 
+Q1] 
+ (A) XML Layout (activity_main.xml)
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:gravity="center"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent"
+
+ android:background="#ADD8E6"> <!-- Light Blue Background -->
+ <TextView
+ android:id="@+id/textView"
+ android:text="Hello Android"
+ android:textSize="30sp" <!-- Font Size Changed -->
+ android:textColor="#000000"
+ android:textStyle="bold"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
+
+
+ or  <?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#ADD8E6">
+
+    <!-- Light Blue Background -->
+
+    <TextView
+        android:id="@+id/textView"
+        android:text="Hello Android"
+        android:textSize="30sp"
+        android:textColor="#000000"
+        android:textStyle="bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <!-- Font Size Changed -->
+
+</LinearLayout>
+
+
+Q2] 
+package com.example.projectdb;
+import android.content.*;
+import android.database.Cursor;
+import android.database.sqlite.*;
+public class DBHelper extends SQLiteOpenHelper {
+ public static final String DB_NAME = "ProjectDB";
+ public static final int DB_VERSION = 1;
+ public DBHelper(Context context) {
+ super(context, DB_NAME, null, DB_VERSION);
+ }
+ @Override
+ public void onCreate(SQLiteDatabase db) {
+ db.execSQL("CREATE TABLE Project(id INTEGER PRIMARY KEY, name TEXT, dept
+TEXT, city TEXT)");
+ }
+ @Override
+ public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+ db.execSQL("DROP TABLE IF EXISTS Project");
+ onCreate(db);
+ }
+ public void insertData(int id, String name, String dept, String city) {
+ SQLiteDatabase db = this.getWritableDatabase();
+ ContentValues cv = new ContentValues();
+ cv.put("id", id);
+ cv.put("name", name);
+ cv.put("dept", dept);
+ cv.put("city", city);
+ db.insert("Project", null, cv);
+ }
+ public Cursor getData() {
+ SQLiteDatabase db = this.getReadableDatabase();
+ return db.rawQuery("SELECT * FROM Project", null);
+ }
+}
+(B) XML Layout (activity_main.xml)
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:padding="20dp"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <Button
+ android:id="@+id/btnInsert"
+ android:text="Insert Records"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/btnDisplay"
+ android:text="Display Records"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <TextView
+ android:id="@+id/txtResult"
+ android:text="Output"
+ android:textSize="16sp"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
+(C) MainActivity.java
+package com.example.projectdb;
+import android.database.Cursor;
+import android.os.Bundle;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ DBHelper db;
+ Button btnInsert, btnDisplay;
+ TextView txtResult;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ db = new DBHelper(this);
+ btnInsert = findViewById(R.id.btnInsert);
+ btnDisplay = findViewById(R.id.btnDisplay);
+ txtResult = findViewById(R.id.txtResult);
+ btnInsert.setOnClickListener(v -> {
+ db.insertData(1, "Project A", "IT", "Pune");
+ db.insertData(2, "Project B", "HR", "Mumbai");
+ db.insertData(3, "Project C", "Finance", "Delhi");
+ db.insertData(4, "Project D", "Sales", "Chennai");
+ db.insertData(5, "Project E", "Admin", "Bangalore");
+ txtResult.setText("5 Records Inserted");
+ });
+ btnDisplay.setOnClickListener(v -> {
+ Cursor c = db.getData();
+ StringBuilder data = new StringBuilder();
+ while (c.moveToNext()) {
+ data.append("ID: ").append(c.getInt(0)).append("\n");
+ data.append("Name: ").append(c.getString(1)).append("\n");
+ data.append("Dept: ").append(c.getString(2)).append("\n");
+ data.append("City: ").append(c.getString(3)).append("\n\n");
+ }
+ txtResult.setText(data.toString());
+ });
+ }
+}

@@ -1,0 +1,170 @@
+slip23
+Q. 1] 
+(A) XML Layout (activity_main.xml)
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:padding="20dp"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <Button
+ android:id="@+id/btnWeb"
+ android:text="Open Website"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/btnCall"
+ android:text="Dial Number"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
+(B) Java Code (MainActivity.java)
+package com.example.implicitintent;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.widget.Button;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ Button btnWeb, btnCall;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ btnWeb = findViewById(R.id.btnWeb);
+ btnCall = findViewById(R.id.btnCall);
+ btnWeb.setOnClickListener(v -> {
+ Intent intent = new Intent(Intent.ACTION_VIEW);
+ intent.setData(Uri.parse("https://www.google.com"));
+ startActivity(intent);
+ });
+ btnCall.setOnClickListener(v -> {
+ Intent intent = new Intent(Intent.ACTION_DIAL);
+ intent.setData(Uri.parse("tel:1234567890"));
+ startActivity(intent);
+ });
+ }
+}
+
+
+
+Q.2] 
+(A) XML Layout (activity_main.xml)
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+<LinearLayout
+ android:orientation="vertical"
+ android:padding="20dp"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content">
+ <EditText
+ android:id="@+id/editName"
+ android:hint="Enter Your Name"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <CheckBox
+ android:id="@+id/cbBold"
+ android:text="Bold"/>
+ <CheckBox
+ android:id="@+id/cbItalic"
+ android:text="Italic"/>
+ <CheckBox
+ android:id="@+id/cbUnderline"
+ android:text="Underline"/>
+ <RadioGroup
+ android:id="@+id/radioGroup">
+ <RadioButton
+ android:id="@+id/rbRed"
+ android:text="Red"/>
+ <RadioButton
+ android:id="@+id/rbBlue"
+ android:text="Blue"/>
+ <RadioButton
+ android:id="@+id/rbGreen"
+ android:text="Green"/>
+ </RadioGroup>
+ <Button
+ android:id="@+id/btnDisplay"
+ android:text="Display"/>
+ <Button
+ android:id="@+id/btnClear"
+ android:text="Clear"/>
+ <Button
+ android:id="@+id/btnExit"
+ android:text="Exit"/>
+ <TextView
+ android:id="@+id/txtResult"
+ android:text="Result will appear here"
+ android:textSize="20sp"
+ android:padding="10dp"/>
+</LinearLayout>
+</ScrollView>
+(B) Java Code (MainActivity.java)
+package com.example.formatapp;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ EditText editName;
+ CheckBox cbBold, cbItalic, cbUnderline;
+ RadioGroup radioGroup;
+ RadioButton rbRed, rbBlue, rbGreen;
+ Button btnDisplay, btnClear, btnExit;
+ TextView txtResult;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ editName = findViewById(R.id.editName);
+ cbBold = findViewById(R.id.cbBold);
+ cbItalic = findViewById(R.id.cbItalic);
+ cbUnderline = findViewById(R.id.cbUnderline);
+ radioGroup = findViewById(R.id.radioGroup);
+ rbRed = findViewById(R.id.rbRed);
+ rbBlue = findViewById(R.id.rbBlue);
+ rbGreen = findViewById(R.id.rbGreen);
+ btnDisplay = findViewById(R.id.btnDisplay);
+ btnClear = findViewById(R.id.btnClear);
+ btnExit = findViewById(R.id.btnExit);
+ txtResult = findViewById(R.id.txtResult);
+ btnDisplay.setOnClickListener(v -> {
+ String name = editName.getText().toString();
+ txtResult.setText("Hello " + name);
+ if (cbBold.isChecked() && cbItalic.isChecked()) {
+ txtResult.setTypeface(null, Typeface.BOLD_ITALIC);
+ } else if (cbBold.isChecked()) {
+ txtResult.setTypeface(null, Typeface.BOLD);
+ } else if (cbItalic.isChecked()) {
+ txtResult.setTypeface(null, Typeface.ITALIC);
+ } else {
+ txtResult.setTypeface(null, Typeface.NORMAL);
+ }
+ if (cbUnderline.isChecked()) {
+ txtResult.setPaintFlags(txtResult.getPaintFlags() |
+Paint.UNDERLINE_TEXT_FLAG);
+ } else {
+ txtResult.setPaintFlags(Paint.ANTI_ALIAS_FLAG);
+ }
+ if (rbRed.isChecked()) {
+ txtResult.setTextColor(Color.RED);
+ } else if (rbBlue.isChecked()) {
+ txtResult.setTextColor(Color.BLUE);
+ } else if (rbGreen.isChecked()) {
+ txtResult.setTextColor(Color.GREEN);
+ }
+ });
+ btnClear.setOnClickListener(v -> {
+ editName.setText("");
+ txtResult.setText("");
+ });
+ btnExit.setOnClickListener(v -> {
+ finish();
+ });
+ }
+}

@@ -1,0 +1,179 @@
+slip16
+Q1] 
+
+(A) XML Layout – First Activity (activity_main.xml)
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:gravity="center"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <Button
+ android:id="@+id/btnSend"
+ android:text="Send Hello"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
+(B) Java Code – MainActivity.java
+package com.example.helloapp;
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ Button btnSend;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ btnSend = findViewById(R.id.btnSend);
+ btnSend.setOnClickListener(v -> {
+ Intent intent = new Intent(MainActivity.this, SecondActivity.class);
+ intent.putExtra("msg", "Hello");
+ startActivity(intent);
+ });
+ }
+}
+(C) XML Layout – Second Activity (activity_second.xml)
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:gravity="center"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <TextView
+ android:id="@+id/txtMessage"
+ android:textSize="24sp"
+ android:text="Message will appear here"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
+(D) Java Code – SecondActivity.java
+package com.example.helloapp;
+import android.os.Bundle;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+public class SecondActivity extends AppCompatActivity {
+ TextView txtMessage;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_second);
+ txtMessage = findViewById(R.id.txtMessage);
+ String message = getIntent().getStringExtra("msg");
+ txtMessage.setText(message);
+ }
+}
+(E) AndroidManifest.xml (Important)
+<application ... >
+ <activity android:name=".SecondActivity"></activity>
+ <activity android:name=".MainActivity">
+ <intent-filter>
+ <action android:name="android.intent.action.MAIN"/>
+ <category android:name="android.intent.category.LAUNCHER"/>
+ </intent-filter>
+ </activity>
+</application>
+
+
+
+Q2]
+(A) activity_main.xml (First Activity UI)
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:padding="20dp"
+ android:gravity="center"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <EditText
+ android:id="@+id/editName"
+ android:hint="Enter Player Name"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/btnSend"
+ android:text="Submit"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
+(B) MainActivity.java
+package com.example.playerapp;
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ EditText editName;
+ Button btnSend;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ editName = findViewById(R.id.editName);
+ btnSend = findViewById(R.id.btnSend);
+ btnSend.setOnClickListener(v -> {
+ String name = editName.getText().toString();
+ Intent intent = new Intent(MainActivity.this, SecondActivity.class);
+ intent.putExtra("playerName", name);
+ startActivity(intent);
+ });
+ }
+}
+(C) activity_second.xml (Second Activity UI)
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:gravity="center"
+ android:padding="20dp"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <TextView
+ android:id="@+id/txtName"
+ android:textSize="22sp"
+ android:text="Player Name"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/btnBack"
+ android:text="Back"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
+(D) SecondActivity.java
+package com.example.playerapp;
+import android.os.Bundle;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+public class SecondActivity extends AppCompatActivity {
+ TextView txtName;
+ Button btnBack;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_second);
+ txtName = findViewById(R.id.txtName);
+ btnBack = findViewById(R.id.btnBack);
+ // Receive data
+ String name = getIntent().getStringExtra("playerName");
+ txtName.setText("Player: " + name);
+ // Back Button
+ btnBack.setOnClickListener(v -> {
+ finish(); // go back to first activity
+ });
+ }
+}
+(E) AndroidManifest.xml
+<application ... >
+ <activity android:name=".SecondActivity"></activity>
+ <activity android:name=".MainActivity">
+ <intent-filter>
+ <action android:name="android.intent.action.MAIN"/>
+ <category android:name="android.intent.category.LAUNCHER"/>
+ </intent-filter>
+ </activity>
+</application>

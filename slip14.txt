@@ -1,0 +1,126 @@
+slip14
+Q.1] Construct an Android application to accept a number and
+ calculate and display Factorial of a given number in TextView.
+1. XML Layout (activity_main.xml)
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:padding="20dp"
+ android:gravity="center"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <EditText
+ android:id="@+id/number"
+ android:hint="Enter Number"
+ android:inputType="number"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/calcBtn"
+ android:text="Calculate Factorial"
+ android:layout_marginTop="15dp"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+ <TextView
+ android:id="@+id/result"
+ android:text="Result"
+ android:textSize="18sp"
+ android:layout_marginTop="20dp"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
+2. Java Code (MainActivity.java)
+package com.example.factorialapp;
+import android.os.Bundle;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ EditText number;
+ Button calcBtn;
+ TextView result;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ number = findViewById(R.id.number);
+ calcBtn = findViewById(R.id.calcBtn);
+ result = findViewById(R.id.result);
+ calcBtn.setOnClickListener(v -> {
+ String input = number.getText().toString();
+ if (input.isEmpty()) {
+ result.setText("Enter a number");
+ return;
+ }
+ int num = Integer.parseInt(input);
+ long fact = 1;
+ for (int i = 1; i <= num; i++) {
+ fact *= i;
+ }
+ result.setText("Factorial: " + fact);
+ });
+ }
+}
+
+
+Q.2] 
+1. XML Layout (activity_main.xml)
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:padding="20dp"
+ android:gravity="center"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <TextView
+ android:text="Login Form"
+ android:textSize="22sp"
+ android:textStyle="bold"
+ android:layout_marginBottom="20dp"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+ <EditText
+ android:id="@+id/username"
+ android:hint="Username"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <EditText
+ android:id="@+id/password"
+ android:hint="Password"
+ android:inputType="textPassword"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/loginBtn"
+ android:text="LOGIN"
+ android:layout_marginTop="15dp"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
+2. Java Code (MainActivity.java)
+package com.example.loginapp;
+import android.os.Bundle;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ EditText username, password;
+ Button loginBtn;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ username = findViewById(R.id.username);
+ password = findViewById(R.id.password);
+ loginBtn = findViewById(R.id.loginBtn);
+ loginBtn.setOnClickListener(v -> {
+ String user = username.getText().toString();
+ String pass = password.getText().toString();
+ if (user.equals(pass)) {
+ Toast.makeText(this, "Login Successful...",
+Toast.LENGTH_SHORT).show();
+ } else {
+ Toast.makeText(this, "Invalid Login",
+Toast.LENGTH_SHORT).show();
+ }
+ });
+ }
+}

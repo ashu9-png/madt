@@ -1,0 +1,190 @@
+slip9
+
+Q.1]
+1. XML Layout (activity_main.xml)
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:padding="20dp"
+ android:gravity="center"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <EditText
+ android:id="@+id/getnum"
+ android:hint="Enter Number"
+ android:inputType="number"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/checkBtn"
+ android:text="Check"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"
+ android:layout_marginTop="15dp"/>
+ <TextView
+ android:id="@+id/result"
+ android:text="Result"
+ android:textSize="18sp"
+ android:layout_marginTop="20dp"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
+2. Java Code (MainActivity.java)
+package com.example.palindromeapp;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ EditText getnum;
+ Button checkBtn;
+ TextView result;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ getnum = findViewById(R.id.getnum);
+ checkBtn = findViewById(R.id.checkBtn);
+ result = findViewById(R.id.result);
+ checkBtn.setOnClickListener(new View.OnClickListener() {
+ @Override
+ public void onClick(View v) {
+ String input = getnum.getText().toString();
+ if (input.isEmpty()) {
+ result.setText("Please enter a number");
+ return;
+ }
+ int num = Integer.parseInt(input);
+ int original = num;
+ int reverse = 0;
+ while (num != 0) {
+ int digit = num % 10;
+ reverse = reverse * 10 + digit;
+ num = num / 10;
+ }
+ if (original == reverse) {
+ result.setText("Palindrome Number");
+ } else {
+ result.setText("Not a Palindrome");
+ }
+ }
+ });
+ }
+}
+
+
+Q.2]
+1. XML Layout (activity_main.xml)
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:padding="20dp"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <EditText
+ android:id="@+id/num1"
+ android:hint="Enter First Number"
+ android:inputType="numberDecimal"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <EditText
+ android:id="@+id/num2"
+ android:hint="Enter Second Number"
+ android:inputType="numberDecimal"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <LinearLayout
+ android:orientation="horizontal"
+ android:layout_marginTop="10dp"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content">
+ <Button
+ android:id="@+id/add"
+ android:text="+"
+ android:layout_weight="1"
+ android:layout_width="0dp"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/sub"
+ android:text="-"
+ android:layout_weight="1"
+ android:layout_width="0dp"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/mul"
+ android:text="*"
+ android:layout_weight="1"
+ android:layout_width="0dp"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/div"
+ android:text="/"
+ android:layout_weight="1"
+ android:layout_width="0dp"
+ android:layout_height="wrap_content"/>
+ </LinearLayout>
+ <TextView
+ android:id="@+id/result"
+ android:text="Result"
+ android:textSize="18sp"
+ android:layout_marginTop="20dp"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
+2. Java Code (MainActivity.java)
+package com.example.calculatorapp;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ EditText num1, num2;
+ Button add, sub, mul, div;
+ TextView result;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ num1 = findViewById(R.id.num1);
+ num2 = findViewById(R.id.num2);
+ add = findViewById(R.id.add);
+ sub = findViewById(R.id.sub);
+ mul = findViewById(R.id.mul);
+ div = findViewById(R.id.div);
+ result = findViewById(R.id.result);
+ add.setOnClickListener(v -> calculate('+'));
+ sub.setOnClickListener(v -> calculate('-'));
+ mul.setOnClickListener(v -> calculate('*'));
+ div.setOnClickListener(v -> calculate('/'));
+ }
+ private void calculate(char op) {
+ String n1 = num1.getText().toString();
+ String n2 = num2.getText().toString();
+ if (n1.isEmpty() || n2.isEmpty()) {
+ result.setText("Enter both numbers");
+ return;
+ }
+ double a = Double.parseDouble(n1);
+ double b = Double.parseDouble(n2);
+ double res = 0;
+ switch (op) {
+ case '+':
+ res = a + b;
+ break;
+ case '-':
+ res = a - b;
+ break;
+ case '*':
+ res = a * b;
+ break;
+ case '/':
+ if (b == 0) {
+ result.setText("Cannot divide by zero");
+ return;
+ }
+ res = a / b;
+ break;
+ }
+ result.setText("Result: " + res);
+ }
+}

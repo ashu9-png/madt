@@ -1,0 +1,191 @@
+slip13
+
+Q.1] 1. XML Layout (activity_main.xml)
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:padding="20dp"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <EditText
+ android:id="@+id/name"
+ android:hint="Name"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <EditText
+ android:id="@+id/address"
+ android:hint="Address"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <EditText
+ android:id="@+id/mobile"
+ android:hint="Mobile No."
+ android:inputType="phone"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <EditText
+ android:id="@+id/age"
+ android:hint="Age"
+ android:inputType="number"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/registerBtn"
+ android:text="Register"
+ android:layout_marginTop="15dp"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
+2. Java Code (MainActivity.java)
+package com.example.registrationapp;
+import android.os.Bundle;
+import android.util.Patterns;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ EditText name, address, mobile, age;
+ Button registerBtn;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ name = findViewById(R.id.name);
+ address = findViewById(R.id.address);
+ mobile = findViewById(R.id.mobile);
+ age = findViewById(R.id.age);
+ registerBtn = findViewById(R.id.registerBtn);
+ registerBtn.setOnClickListener(v -> validateForm());
+ }
+ private void validateForm() {
+ String n = name.getText().toString();
+ String a = address.getText().toString();
+ String m = mobile.getText().toString();
+ String ag = age.getText().toString();
+ if (n.isEmpty()) {
+ name.setError("Name required");
+ }
+ else if (a.isEmpty()) {
+ address.setError("Address required");
+ }
+ else if (m.isEmpty() || m.length() != 10) {
+ mobile.setError("Enter valid 10-digit mobile number");
+ }
+ else if (ag.isEmpty()) {
+ age.setError("Age required");
+ }
+ else {
+ int ageVal = Integer.parseInt(ag);
+ if (ageVal < 18) {
+ age.setError("Age must be 18+");
+ } else {
+ Toast.makeText(this, "Registration Successful",
+Toast.LENGTH_SHORT).show();
+ }
+ }
+ }
+}
+
+
+Q.2] 
+1. XML Layout (activity_main.xml)
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:padding="20dp"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <EditText
+ android:id="@+id/input"
+ android:hint="Enter Item"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+ <LinearLayout
+ android:orientation="horizontal"
+ android:layout_marginTop="10dp"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content">
+ <Button
+ android:id="@+id/addBtn"
+ android:text="Insert"
+ android:layout_weight="1"
+ android:layout_width="0dp"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/deleteBtn"
+ android:text="Delete"
+ android:layout_weight="1"
+ android:layout_width="0dp"
+ android:layout_height="wrap_content"/>
+ <Button
+ android:id="@+id/searchBtn"
+ android:text="Search"
+ android:layout_weight="1"
+ android:layout_width="0dp"
+ android:layout_height="wrap_content"/>
+ </LinearLayout>
+ <ListView
+ android:id="@+id/listView"
+ android:layout_marginTop="20dp"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
+2. Java Code (MainActivity.java)
+package com.example.listviewapp;
+import android.os.Bundle;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+import java.util.ArrayList;
+public class MainActivity extends AppCompatActivity {
+ EditText input;
+ Button addBtn, deleteBtn, searchBtn;
+ ListView listView;
+ ArrayList<String> list;
+ ArrayAdapter<String> adapter;
+ int selectedIndex = -1;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ input = findViewById(R.id.input);
+ addBtn = findViewById(R.id.addBtn);
+ deleteBtn = findViewById(R.id.deleteBtn);
+ searchBtn = findViewById(R.id.searchBtn);
+ listView = findViewById(R.id.listView);
+ list = new ArrayList<>();
+ adapter = new ArrayAdapter<>(this,
+ android.R.layout.simple_list_item_1, list);
+ listView.setAdapter(adapter);
+ listView.setOnItemClickListener((parent, view, position, id) -> {
+ selectedIndex = position;
+ input.setText(list.get(position));
+ });
+ addBtn.setOnClickListener(v -> {
+ String item = input.getText().toString();
+ if (!item.isEmpty()) {
+ list.add(item);
+ adapter.notifyDataSetChanged();
+ input.setText("");
+ Toast.makeText(this, "Item Inserted",
+Toast.LENGTH_SHORT).show();
+ }
+ });
+ deleteBtn.setOnClickListener(v -> {
+ if (selectedIndex != -1) {
+ list.remove(selectedIndex);
+ adapter.notifyDataSetChanged();
+ input.setText("");
+ selectedIndex = -1;
+ Toast.makeText(this, "Item Deleted", Toast.LENGTH_SHORT).show();
+ }
+ });
+ searchBtn.setOnClickListener(v -> {
+ String item = input.getText().toString();
+ if (list.contains(item)) {
+ Toast.makeText(this, "Item Found", Toast.LENGTH_SHORT).show();
+ } else {
+ Toast.makeText(this, "Item Not Found",
+Toast.LENGTH_SHORT).show();
+ }
+ });
+ }
+}

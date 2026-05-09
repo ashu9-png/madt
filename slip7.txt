@@ -1,0 +1,143 @@
+slip7
+
+Q.1] 
+1. XML Layout (activity_main.xml)
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:gravity="center"
+ android:padding="20dp"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <ProgressBar
+ android:id="@+id/progressBar"
+ style="?android:attr/progressBarStyleHorizontal"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"
+ android:max="100"/>
+ <Button
+ android:id="@+id/startBtn"
+ android:text="Start Progress"
+ android:layout_width="wrap_content"
+ android:layout_height="wrap_content"
+ android:layout_marginTop="20dp"/>
+</LinearLayout>
+2. Java Code (MainActivity.java)
+package com.example.progressapp;
+import android.os.Bundle;
+import android.os.Handler;
+import android.widget.Button;
+import android.widget.ProgressBar;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ ProgressBar progressBar;
+ Button startBtn;
+ int progressStatus = 0;
+ Handler handler = new Handler();
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ progressBar = findViewById(R.id.progressBar);
+ startBtn = findViewById(R.id.startBtn);
+ startBtn.setOnClickListener(v -> {
+ progressStatus = 0;
+ new Thread(() -> {
+ while (progressStatus < 100) {
+ progressStatus += 10;
+ handler.post(() -> progressBar.setProgress(progressStatus));
+ try {
+ Thread.sleep(500);
+ } catch (InterruptedException e) {
+ e.printStackTrace();
+ }
+ }
+ }).start();
+ });
+ }
+}
+
+
+Q.2]
+package com.example.employeeapp;
+import android.content.*;
+import android.database.Cursor;
+import android.database.sqlite.*;
+public class DBHelper extends SQLiteOpenHelper {
+ public static final String DB_NAME = "EmployeeDB";
+ public static final String TABLE_NAME = "Employee";
+ public DBHelper(Context context) {
+ super(context, DB_NAME, null, 1);
+ }
+ @Override
+ public void onCreate(SQLiteDatabase db) {
+ db.execSQL("CREATE TABLE Employee(E_id INTEGER PRIMARY KEY, name TEXT,
+address TEXT, ph_no TEXT)");
+ }
+ @Override
+ public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+ db.execSQL("DROP TABLE IF EXISTS Employee");
+ onCreate(db);
+ }
+ public boolean insertEmployee(int id, String name, String address, String
+phone) {
+ SQLiteDatabase db = this.getWritableDatabase();
+ ContentValues cv = new ContentValues();
+ cv.put("E_id", id);
+ cv.put("name", name);
+ cv.put("address", address);
+ cv.put("ph_no", phone);
+ long result = db.insert(TABLE_NAME, null, cv);
+ return result != -1;
+ }
+ public Cursor getAllEmployees() {
+ SQLiteDatabase db = this.getReadableDatabase();
+ return db.rawQuery("SELECT * FROM Employee", null);
+ }
+}
+2. Insert 5 Employee Records (MainActivity.java)
+package com.example.employeeapp;
+import android.database.Cursor;
+import android.os.Bundle;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+ DBHelper db;
+ TextView result;
+ @Override
+ protected void onCreate(Bundle savedInstanceState) {
+ super.onCreate(savedInstanceState);
+ setContentView(R.layout.activity_main);
+ db = new DBHelper(this);
+ result = findViewById(R.id.result);
+ db.insertEmployee(1, "Amit", "Pune", "9876543210");
+ db.insertEmployee(2, "Rahul", "Mumbai", "9123456780");
+ db.insertEmployee(3, "Sneha", "Nashik", "9988776655");
+ db.insertEmployee(4, "Priya", "Nagpur", "9090909090");
+ db.insertEmployee(5, "Kiran", "Solapur", "8888888888");
+ Cursor cursor = db.getAllEmployees();
+ StringBuilder data = new StringBuilder();
+ while (cursor.moveToNext()) {
+ data.append("ID: ").append(cursor.getInt(0)).append("\n");
+ data.append("Name: ").append(cursor.getString(1)).append("\n");
+ data.append("Address: ").append(cursor.getString(2)).append("\n");
+ data.append("Phone: ").append(cursor.getString(3)).append("\n\n");
+ }
+ result.setText(data.toString());
+ }
+}
+3. XML Layout (activity_main.xml)
+<LinearLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+ android:orientation="vertical"
+ android:padding="20dp"
+ android:layout_width="match_parent"
+ android:layout_height="match_parent">
+ <TextView
+ android:id="@+id/result"
+ android:text="Employee Data"
+ android:textSize="16sp"
+ android:layout_width="match_parent"
+ android:layout_height="wrap_content"/>
+</LinearLayout>
